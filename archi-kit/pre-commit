@@ -1,0 +1,20 @@
+#!/bin/sh
+# Bloque le commit si une garde d'architecture casse (voir AGENTS.md du projet).
+# Contournement d'urgence UNIQUEMENT : git commit --no-verify (a eviter, ca saute les gardes).
+set -e
+
+echo "→ pre-commit : gardes d'archi"
+
+echo "  • lint (frontieres process.env / acces DB)"
+npm run --silent lint
+
+# Etape optionnelle : un script maison qui repere les routes d'ecriture
+# (POST/PUT/PATCH/DELETE) et les server actions sans controle d'identite.
+# Decommente quand ton projet a un script `check:scoping`.
+# echo "  • scoping (ecriture sans auth)"
+# npm run --silent check:scoping
+
+echo "  • type-check"
+npm run --silent type-check
+
+echo "✓ gardes OK — commit autorise"
