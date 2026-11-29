@@ -1,6 +1,6 @@
 # CLAUDE.md — Configuration de reference
 
-Copier dans `~/.claude/CLAUDE.md` et adapter a ton profil (voir `02-build/skills-guide/skills-install.md` section 4 pour la commande qui sauvegarde ton CLAUDE.md actuel avant).
+Copier dans `~/.claude/CLAUDE.md` et adapter a ton profil (voir `claude-config/skills-install.md` section 4 pour la commande qui sauvegarde ton CLAUDE.md actuel avant).
 
 Ce fichier est lu par Claude au debut de chaque session. Plus il est long, plus il coute de tokens a chaque message : garde-le sous 100 lignes.
 
@@ -38,19 +38,6 @@ UTILISATION    — l'action concrete declenchee par le resultat
 Dossier : `~/.claude/templates/`
 - `dark-light-toggle.md` — Dark/light mode complet (Next.js + Tailwind + HTML pur)
 
-## Prompts experts
-
-Dossier : `~/.claude/prompts/` (copie des piliers du kit, voir skills-install.md section 4)
-- `01-launch/brand-launch-prompts.md` — 10 prompts lancement de marque
-- `04-grow/acquisition/acquisition-prompts.md` — 10 prompts acquisition clients
-- `04-grow/content/instagram/workflow-complet.md` — Pipeline 5 etapes croissance Instagram
-- `04-grow/content/faceless-video/pipeline-court-format.md` — 7 prompts chaines contenu court format
-- `05-scale/business-strategy-prompts.md` — 10 meta-prompts BCG
-- `03-protect/audit-prompts/security-audit-prompts.md` — prompts audit securite
-- `03-protect/checklists/security-checklist.md` — checklist avant mise en production
-
-Pour utiliser : lire le fichier prompt et appliquer la structure au contexte du projet.
-
 ---
 
 ## Principes de travail (tous projets)
@@ -77,8 +64,7 @@ Pour utiliser : lire le fichier prompt et appliquer la structure au contexte du 
 
 ## Techniques de prompting avancees
 
-**Pipeline chaining** — output prompt N = input prompt N+1 :
-`[NICHE] > [TOPIC] > [IDEA] > [ANGLE] > [HOOK] > [SCRIPT] > [DRAFT]`
+**Pipeline chaining** — le resultat du prompt N sert d'entree au prompt N+1. Une etape = une decision.
 
 **Decision forcee** — eliminer toutes les options sauf une a chaque etape.
 

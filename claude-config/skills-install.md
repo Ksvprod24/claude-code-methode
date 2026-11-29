@@ -4,11 +4,11 @@
 
 | Abonnement | Modele par defaut | Ce que tu peux faire confortablement |
 |---|---|---|
-| **Pro** (~20 €/mois) | Sonnet, quota de 5 h glissantes | Prompts des piliers 01/03/04/05, skills simples, `/gsd-quick` et `/gsd-fast` |
+| **Pro** (~20 €/mois) | Sonnet, quota de 5 h glissantes | Skills simples, `/gsd-quick` et `/gsd-fast` |
 | **Max** | Opus + Sonnet, quota 5x a 20x | Tout, y compris `/gsd-new-project` et les sous-agents en parallele |
 
 Regles si tu es sur **Pro** :
-- Commence par les prompts (un message = un resultat), pas par GSD complet.
+- Commence par `/gsd-quick` et `/gsd-fast`, pas par le workflow GSD complet.
 - Evite tout ce qui lance plusieurs agents en parallele : chaque agent a son propre contexte et consomme ton quota separement.
 - Lance `/compact` quand la barre de contexte depasse 50 %. Un contexte plein = reponses plus lentes, plus cheres, moins bonnes.
 - Verifie ton quota avec `/usage` avant une grosse tache.
@@ -129,17 +129,16 @@ Apres chaque mise a jour de GSD, ouvre `~/.claude/settings.json` et verifie que 
 
 ## 4. Configuration recommandee
 
-Le `CLAUDE.md` de ce kit (`02-build/claude-config/CLAUDE.md`) contient les principes agents. **Ne remplace pas le tien si tu en as deja un** : sauvegarde d'abord, puis fusionne.
+Le `CLAUDE.md` de ce kit (`claude-config/CLAUDE.md`) contient les principes agents. **Ne remplace pas le tien si tu en as deja un** : sauvegarde d'abord, puis fusionne.
 
 ```bash
 # Sauvegarde si un CLAUDE.md existe deja
 [ -f ~/.claude/CLAUDE.md ] && cp ~/.claude/CLAUDE.md ~/.claude/CLAUDE.md.bak-$(date +%F)
 
-# Copie le CLAUDE.md du kit + les prompts/templates qu'il reference
-cp 02-build/claude-config/CLAUDE.md ~/.claude/CLAUDE.md
-mkdir -p ~/.claude/templates ~/.claude/prompts
-cp 02-build/templates/dark-light-toggle.md ~/.claude/templates/
-cp -r 01-launch 03-protect 04-grow 05-scale ~/.claude/prompts/
+# Copie le CLAUDE.md du kit + le template qu'il reference
+cp claude-config/CLAUDE.md ~/.claude/CLAUDE.md
+mkdir -p ~/.claude/templates
+cp templates/dark-light-toggle.md ~/.claude/templates/
 ```
 
 ## 5. Verifier que tout marche

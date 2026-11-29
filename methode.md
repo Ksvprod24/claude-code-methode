@@ -1,6 +1,6 @@
 # Comment je travaille avec Claude Code
 
-Le reste du kit, ce sont des prompts. Ici, c'est la methode : comment je m'en sers au quotidien pour livrer des projets Next.js / Supabase en solo.
+Comment je me sers de Claude Code au quotidien pour livrer des projets Next.js / Supabase en solo.
 
 L'idee de fond tient en une phrase : **je ne compte pas sur la bonne volonte de l'IA, je lui mets des garde-fous qui refusent le mauvais travail tout seuls.** Une regle ecrite dans un fichier, Claude finit par l'oublier. Un controle qui bloque le commit, non.
 
@@ -78,6 +78,8 @@ Trois choses apprises en le deployant :
 
 Pour une vitrine sans backend, une version legere suffit : `AGENTS.md` + la regle sur `process.env`.
 
+Les pieces 2 et 5 sont publiees dans [archi-kit/](archi-kit/), pretes a poser.
+
 ## 5. Design Machine : interdire le deja-vu
 
 Sans contrainte, une IA rend la moyenne de ce qu'elle a vu : police Inter, violet `#6366f1`, titre centre avec trois cartes en dessous. Le generique est son reglage par defaut. Je l'interdis par le process, sur le meme modele que l'Archi-Kit.
@@ -116,7 +118,7 @@ Ce ne sont pas les lectures de fichiers, ce sont les boucles de debug : l'IA ess
 
 Dans cet ordre, du moins cher au plus rentable :
 
-1. Un `CLAUDE.md` court avec tes regles dures (`02-build/claude-config/CLAUDE.md`).
+1. Un `CLAUDE.md` court avec tes regles dures (`claude-config/CLAUDE.md`).
 2. La regle « jamais c'est fait sans preuve fraiche ».
-3. Un hook pre-commit qui lance lint + verification des types.
+3. Un hook pre-commit qui lance lint + verification des types (`archi-kit/`).
 4. Un `BRAND.md` avant ton prochain site.
