@@ -1,4 +1,4 @@
-# Claude Code Starter Kit
+# Claude Code — ma methode
 
 Ma facon de travailler avec Claude Code pour livrer des projets Next.js / Supabase en solo, et les pieces que je reutilise d'un projet a l'autre.
 
@@ -22,7 +22,7 @@ L'idee de fond : je ne compte pas sur la bonne volonte de l'IA, je lui mets des 
 3. Pique ce qui te sert dans le [`CLAUDE.md`](claude-config/CLAUDE.md).
 
 ```bash
-git clone https://github.com/Ksvprod24/claude-code-starter-kit.git
+git clone https://github.com/Ksvprod24/claude-code-methode.git
 ```
 
 ## Ce qui n'est pas ici
